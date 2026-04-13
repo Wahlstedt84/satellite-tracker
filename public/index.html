@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Tracker</title>
+  <script>window.CESIUM_BASE_URL = '/libs/cesium/';</script>
+  <link href="/libs/cesium/Widgets/widgets.css" rel="stylesheet" />
+  <script src="/libs/cesium/Cesium.js"></script>
+  <script src="/libs/satellite.js/satellite.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Loading -->
+  <div id="loading">
+    <div class="loading-inner">
+      <div class="orbit-ring"></div>
+      <div class="orbit-dot"></div>
+      <h2>LIVE TRACKER</h2>
+      <p id="loading-msg">Initialising...</p>
+      <div class="progress-bar"><div id="progress-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- Globe -->
+  <div id="cesiumContainer"></div>
+
+  <!-- Header -->
+  <div id="header">
+    <div id="header-left">
+      <div id="header-title"><span class="icon">◈</span> LIVE TRACKER</div>
+
+      <!-- Mode toggle -->
+      <div id="mode-toggle">
+        <button id="btn-satellites" class="mode-btn active" onclick="setMode('satellites')">
+          <span class="mode-icon">◉</span> SATELLITES
+        </button>
+        <button id="btn-aircraft" class="mode-btn" onclick="setMode('aircraft')">
+          <span class="mode-icon">✈</span> AIRCRAFT
+        </button>
+      </div>
+    </div>
+
+    <div id="header-stats">
+      <div class="stat-chip">
+        <span class="stat-label">TRACKING</span>
+        <span class="stat-value" id="count-val">—</span>
+      </div>
+      <div class="stat-chip">
+        <span class="stat-label">SOURCE</span>
+        <span class="stat-value" id="source-val">—</span>
+      </div>
+      <div class="stat-chip">
+        <span class="stat-label">UTC</span>
+        <span class="stat-value" id="clock-val">—</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Legend / filter (content changes with mode) -->
+  <div id="legend">
+    <div id="legend-title">CATEGORIES</div>
+    <div id="legend-items"></div>
+    <div id="search-container">
+      <input id="search-input" type="text" placeholder="Search..." autocomplete="off" />
+      <button id="search-clear">✕</button>
+    </div>
+  </div>
+
+  <!-- Detail panel (shared for both modes) -->
+  <div id="sat-panel">
+    <button id="panel-close">✕</button>
+    <div id="panel-badge"></div>
+    <div id="panel-name"></div>
+    <div class="panel-divider"></div>
+    <div id="panel-rows"></div>
+  </div>
+
+  <!-- Hover tooltip -->
+  <div id="tooltip"></div>
+
+  <!-- Controls hint -->
+  <div id="controls-hint">
+    Left-drag rotate · Right-drag tilt · Scroll zoom · Click object for details
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
